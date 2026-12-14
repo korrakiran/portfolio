@@ -421,65 +421,6 @@
     });
   }
 
-  /* ---------- stories subscribe → Google Sheets (with mailto fallback) ---------- */
-  const subForm = document.getElementById("subscribeForm");
-  if (subForm) {
-    subForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const emailInput = subForm.querySelector("input");
-      const email = emailInput.value.trim();
-      if (!email) return;
-
-      let sheetsUrl = "";
-      try {
-        if (typeof import.meta !== "undefined" && import.meta.env && import.meta.env.VITE_SHEETS_URL) {
-          sheetsUrl = import.meta.env.VITE_SHEETS_URL;
-        }
-      } catch (_) {}
-      if (!sheetsUrl && typeof window !== "undefined" && window.VITE_SHEETS_URL) {
-        sheetsUrl = window.VITE_SHEETS_URL;
-      }
-
-      const btn = subForm.querySelector("button");
-      const prevHtml = btn ? btn.innerHTML : "";
-
-      if (sheetsUrl && sheetsUrl.trim()) {
-        if (btn) {
-          btn.textContent = "Subscribing...";
-          btn.disabled = true;
-        }
-        try {
-          await fetch(sheetsUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, timestamp: new Date().toISOString() })
-          });
-          if (btn) btn.textContent = "Subscribed ✓";
-          emailInput.value = "";
-          setTimeout(() => {
-            if (btn) {
-              btn.innerHTML = prevHtml;
-              btn.disabled = false;
-            }
-          }, 3500);
-        } catch (err) {
-          const subject = encodeURIComponent("Notify me: first story drop");
-          const body = encodeURIComponent(`Hi Kiran,\n\nPlease ping me when the first story goes live.\n\n${email}`);
-          window.location.href = `mailto:kirankorra831@gmail.com?subject=${subject}&body=${body}`;
-          if (btn) {
-            btn.innerHTML = prevHtml;
-            btn.disabled = false;
-          }
-        }
-      } else {
-        const subject = encodeURIComponent("Notify me: first story drop");
-        const body = encodeURIComponent(`Hi Kiran,\n\nPlease ping me when the first story goes live.\n\n${email}`);
-        window.location.href = `mailto:kirankorra831@gmail.com?subject=${subject}&body=${body}`;
-      }
-    });
-  }
-
   /* ---------- project category filtering ---------- */
   const filters = [...document.querySelectorAll("[data-filter]")];
   const projCards = [...document.querySelectorAll(".case, .entry, .dish, .build, .work, .proj-card, .flagship, .proj-featured")];
