@@ -850,10 +850,17 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   gap: 10px;
   padding: var(--space-1);
 }
+.shop-card-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
 .shop-card h3 { font: 700 1.5rem/1.13 var(--f-display); }
-.shop-card-body > p:not(.shop-label, .shop-price) { color: var(--ink-2); }
+.shop-card-body > p:not(.shop-label) { color: var(--ink-2); }
 .shop-card .shop-buy {
   align-self: flex-start;
+  margin-top: auto;
   border-color: var(--ink);
   color: var(--ink);
 }
@@ -862,23 +869,21 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   font: 700 1.5rem/1.1 var(--f-display);
   font-variant-numeric: tabular-nums;
 }
-.shop-card .shop-price {
-  margin-top: auto;
-  padding-top: 4px;
-}
+.shop-card .shop-price { flex-shrink: 0; }
 .shop-bundle-pricing {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px 14px;
-  margin-top: 18px;
+  gap: 4px 12px;
+  margin-block: 0 14px;
 }
 .shop-bundle-pricing .shop-price { color: var(--white); }
+.shop-separate-price { flex-basis: 100%; font-size: 0.95rem; }
 .shop-savings {
   padding: 4px 8px;
   background: #dcebdc;
   color: #25412a;
-  font: 700 0.75rem/1.3 var(--f-mono);
+  font: 700 0.95rem/1.3 var(--f-mono);
 }
 
 
