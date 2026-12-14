@@ -767,20 +767,41 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 .footer a:hover { color: var(--red-bright); }
 
 /* ---------------- handbook shop ---------------- */
-.shop-hero { padding-bottom: var(--space-3); }
+.shop-hero { padding-block: clamp(20px, 3vw, 38px) 0; }
+.shop-hero-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-mid);
+}
 .shop-title {
-  margin-top: var(--space-2);
-  font: 700 clamp(2.75rem, 10vw, 8.5rem)/0.91 var(--f-display);
-  letter-spacing: -0.065em;
+  font: 700 clamp(2rem, 4.8vw, 4.5rem)/1 var(--f-display);
+  letter-spacing: -0.055em;
 }
 .shop-intro {
-  margin-top: var(--space-2);
-  max-width: 58ch;
+  margin-top: 8px;
+  max-width: 70ch;
   color: var(--ink-2);
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-size: 1rem;
+  line-height: 1.45;
 }
-.shop-collection { scroll-margin-top: var(--nav-h); }
-.shop-collection > .container > .sec-title { margin-bottom: var(--space-2); }
+.shop-store-link {
+  font: 600 0.75rem/1.5 var(--f-mono);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.shop-store-link:hover { color: var(--red-deep); }
+.shop-collection {
+  padding-top: 16px;
+  scroll-margin-top: var(--nav-h);
+}
+.shop-collection > .container > .sec-title {
+  margin-bottom: 12px;
+  font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+}
 .shop-bundle {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
